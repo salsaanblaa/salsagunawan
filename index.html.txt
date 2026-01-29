@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Digital</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* COVER */
+    .cover {
+      position: fixed;
+      inset: 0;
+      background: url('cover.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: clamp(90px, 12vh, 140px);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .yth {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .nama {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 26px;
+      font-size: 13px;
+      border: none;
+      border-radius: 20px;
+      background: #ebddc2;
+      cursor: pointer;
+    }
+
+    /* HEYZINE */
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEYZINE -->
+  <iframe src="https://heyzine.com/flip-book/98373e4c50.html"></iframe>
+
+  <!-- COVER HTML -->
+  <div class="cover" id="cover">
+    <div class="yth">Kepada Yth.</div>
+    <div class="nama" id="namaTamu">Tamu Undangan</div>
+    <button class="btn" onclick="buka()">Buka Undangan</button>
+  </div>
+
+  <script>
+    // nama tamu dari URL
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get("to");
+    if (nama) {
+      document.getElementById("namaTamu").innerText =
+        decodeURIComponent(nama);
+    }
+
+    function buka() {
+      document.getElementById("cover").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
